@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rapvault — Hip-Hop Forum</title>
+    <meta name="description" content="Rapvault is a community for hip-hop discussions, releases, mixtapes, production and culture." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#080808] text-[#f4f1ea] antialiased" style="font-family:Archivo, sans-serif">
+    <div id="app"></div>
+    <script type="module">
+      import React from 'https://esm.sh/react@19';
+      import { createRoot } from 'https://esm.sh/react-dom@19/client';
+      import { Search, Plus, Menu, MessageSquare, Flame, Clock3, ChevronRight, ArrowUp, Bookmark, CircleUserRound, Disc3, Headphones, X } from 'https://esm.sh/lucide-react@0.468.0?external=react';
+
+      const topics = [
+        { title: 'Top 10 albums of the 2024 season', category: 'General Discussion', author: 'KanyeDaily', avatar: 'KD', time: '12 min ago', replies: 248, views: '3.8k', hot: true },
+        { title: 'Future — Mixtape Pluto first reactions', category: 'New Releases', author: 'metroboom', avatar: 'MB', time: '28 min ago', replies: 96, views: '1.2k', hot: true },
+        { title: 'What changed hip-hop in the last 5 years?', category: 'Culture', author: 'yungtalent', avatar: 'YT', time: '42 min ago', replies: 71, views: '927', hot: false },
+        { title: 'Underground producers making insane 808s right now', category: 'Production', author: '80eight808', avatar: '80', time: '1 hr ago', replies: 54, views: '684', hot: false },
+        { title: 'Sell or keep: physical vinyl collection', category: 'Music', author: 'waxbrother', avatar: 'WB', time: '2 hrs ago', replies: 33, views: '411', hot: false },
+        { title: 'Which verse has aged the best in 2025?', category: 'General Discussion', author: 'barsonly', avatar: 'BO', time: '3 hrs ago', replies: 119, views: '2.1k', hot: true }
+      ];
+
+      const news = [
+        { title: 'The albums currently shaping the underground', tag: 'FEATURE', meta: '8 min read', image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=85' },
+        { title: 'Inside the return of the mixtape era', tag: 'ESSAY', meta: '12 min read', image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85' },
+        { title: 'Five producers redefining 808s', tag: 'PRODUCTION', meta: '5 min read', image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=85' }
+      ];
+
+      function Logo({ compact=false }) {
+        return React.createElement('a', {href:'#', className:'flex items-center gap-2.5 no-underline'},
+          React.createElement('div', {className:'relative h-8 w-8 rotate-45 border-2 border-[#ff3b30]'},
+            React.createElement('div', {className:'absolute inset-[5px] border border-[#f4f1ea]'})),
+          !compact && React.createElement('span', {className:'text-xl font-extrabold tracking-[-0.06em]'}, 'RAPVAULT')
+        );
+      }
+
+      function App() {
+        const [active, setActive] = React.useState('Hot');
+        const [mobile, setMobile] = React.useState(false);
+        const [joined, setJoined] = React.useState(false);
+
+        return React.createElement('div', {className:'min-h-screen'},
+          React.createElement('header', {className:'sticky top-0 z-50 border-b border-white/10 bg-[#080808]/95 backdrop-blur'},
+            React.createElement('div', {className:'mx-auto flex h-[72px] max-w-[1380px] items-center px-5 lg:px-8'},
+              React.createElement(Logo, null),
+              React.createElement('nav', {className:'ml-12 hidden items-center gap-8 text-sm font-semibold text-[#a9a69f] lg:flex'},
+                ['Forums','News','Charts','Community'].map(item => React.createElement('a',{key:item,href:'#',className:`hover:text-white ${item==='Forums'?'text-white':''}`},item))
+              ),
+              React.createElement('div', {className:'ml-auto flex items-center gap-2'},
+                React.createElement('button',{className:'hidden h-10 w-64 items-center gap-2 rounded-md border border-white/10 bg-white/[0.04] px-3 text-sm text-[#77746e] md:flex'}, React.createElement(Search,{size:16}), 'Search Rapvault'),
+                React.createElement('button',{className:'hidden h-10 items-center gap-2 rounded-md border border-white/10 px-3 text-sm font-bold sm:flex', onClick:()=>setJoined(!joined)}, React.createElement(Plus,{size:16}), joined?'Joined':'Join'),
+                React.createElement('button',{className:'grid h-10 w-10 place-items-center rounded-md border border-white/10 lg:hidden',onClick:()=>setMobile(!mobile)},mobile?React.createElement(X,{size:20}):React.createElement(Menu,{size:20}))
+              )
+            ),
+            mobile && React.createElement('div',{className:'border-t border-white/10 px-5 py-4 lg:hidden'}, ['Forums','News','Charts','Community'].map(item=>React.createElement('a',{key:item,href:'#',className:'block py-3 text-sm font-semibold'},item)))
+          ),
+
+          React.createElement('main', {className:'mx-auto max-w-[1380px] px-5 pb-16 lg:px-8'},
+            React.createElement('section',{className:'grid gap-8 border-b border-white/10 py-8 md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_320px]' , style:{gridTemplateRows:'auto'}},
+              React.createElement('div',null,
+                React.createElement('div',{className:'mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#ff3b30]' },React.createElement(Flame,{size:14}), 'Today on Rapvault'),
+                React.createElement('h1',{className:'max-w-[850px] text-4xl font-extrabold leading-[0.98] tracking-[-0.055em] sm:text-5xl lg:text-[64px]' },'The internet’s loudest hip-hop forum.')
+              ),
+              React.createElement('div',{className:'flex flex-col justify-end border-l-0 border-white/10 md:border-l md:pl-7'},
+                React.createElement('p',{className:'mb-5 max-w-md text-sm leading-6 text-[#aaa79f]' },'Deep discussion, new releases, real opinions. Built for fans who care about the culture.'),
+                React.createElement('button',{className:'flex h-11 w-fit items-center gap-2 rounded-md bg-[#ff3b30] px-5 text-sm font-extrabold text-white transition hover:bg-[#e42f26]',onClick:()=>setJoined(true)},React.createElement(Plus,{size:17}), 'Join the conversation')
+              )
+            ),
+
+            React.createElement('section',{className:'py-10'},
+              React.createElement('div',{className:'mb-5 flex items-end justify-between'},
+                React.createElement('h2',{className:'text-2xl font-extrabold tracking-[-0.04em]'},'Latest drops'),
+                React.createElement('a',{href:'#',className:'flex items-center gap-1 text-xs font-bold text-[#aaa79f] hover:text-white'},'View all',React.createElement(ChevronRight,{size:14}))
+              ),
+              React.createElement('div',{className:'grid gap-4 md:grid-cols-3'},news.map((item,i)=>React.createElement('article',{key:item.title,className:'group cursor-pointer'},
+                React.createElement('div',{className:'relative mb-4 aspect-[16/10] overflow-hidden rounded-sm bg-[#161616]' },
+                  React.createElement('img',{src:item.image,alt:'',className:'h-full w-full object-cover grayscale transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0'}),
+                  React.createElement('div',{className:'absolute inset-0 bg-gradient-to-t from-black/50 to-transparent'}),
+                  i===0 && React.createElement('div',{className:'absolute bottom-3 left-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#ff3b30]' },React.createElement(Headphones,{size:16}))
+                ),
+                React.createElement('div',{className:'mb-2 flex items-center gap-2 text-[10px] font-bold tracking-[0.12em] text-[#ff3b30]' },item.tag,React.createElement('span',{className:'h-1 w-1 rounded-full bg-[#77746e]'}),React.createElement('span',{className:'text-[#77746e]',style:{letterSpacing:0}},item.meta)),
+                React.createElement('h3',{className:'max-w-md text-xl font-bold leading-tight tracking-[-0.03em] transition group-hover:text-[#ff3b30]' },item.title)
+              )))
+            ),
+
+            React.createElement('section',{className:'grid gap-8 border-t border-white/10 pt-9 lg:grid-cols-[minmax(0,1fr)_320px]' },
+              React.createElement('div',null,
+                React.createElement('div',{className:'mb-4 flex items-center justify-between'},
+                  React.createElement('h2',{className:'text-2xl font-extrabold tracking-[-0.04em]'},'Forum'),
+                  React.createElement('div',{className:'flex rounded-md border border-white/10 p-1'},['Hot','New','Top'].map(tab=>React.createElement('button',{key:tab,onClick:()=>setActive(tab),className:`flex h-8 items-center gap-1.5 rounded px-3 text-xs font-bold ${active===tab?'bg-[#f4f1ea] text-[#080808]':'text-[#aaa79f]'}`},tab==='Hot'?React.createElement(Flame,{size:13}):tab==='New'?React.createElement(Clock3,{size:13}):React.createElement(ArrowUp,{size:13}),tab)))
+                ),
+                React.createElement('div',{className:'border-t border-white/10'},topics.map((topic,i)=>React.createElement('article',{key:topic.title,className:'group grid grid-cols-[44px_1fr_auto] gap-3 border-b border-white/10 py-4 sm:grid-cols-[44px_1fr_90px_90px] sm:gap-4'},
+                  React.createElement('div',{className:'grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-[#161616] text-xs font-bold text-[#aaa79f]'},topic.avatar),
+                  React.createElement('div',{className:'min-w-0'},
+                    React.createElement('div',{className:'mb-1 flex items-center gap-2'},topic.hot&&React.createElement(Flame,{size:12,className:'text-[#ff3b30]'}),React.createElement('span',{className:'text-[10px] font-bold uppercase tracking-[0.12em] text-[#77746e]'},topic.category)),
+                    React.createElement('h3',{className:'truncate text-[15px] font-bold tracking-[-0.01em] sm:text-base group-hover:text-[#ff3b30]'},topic.title),
+                    React.createElement('p',{className:'mt-1 text-xs text-[#77746e]' },topic.author,' · ',topic.time)
+                  ),
+                  React.createElement('div',{className:'hidden flex-col items-end justify-center sm:flex'},React.createElement('span',{className:'text-sm font-bold'},topic.replies),React.createElement('span',{className:'text-[10px] uppercase text-[#77746e]'},'Replies')),
+                  React.createElement('div',{className:'hidden flex-col items-end justify-center sm:flex'},React.createElement('span',{className:'text-sm font-bold'},topic.views),React.createElement('span',{className:'text-[10px] uppercase text-[#77746e]'},'Views'))
+                )))
+              ),
+
+              React.createElement('aside',{className:'hidden lg:block'},
+                React.createElement('div',{className:'mb-8'},
+                  React.createElement('h3',{className:'mb-4 text-xs font-bold uppercase tracking-[0.16em] text-[#77746e]' },'Community'),
+                  React.createElement('div',{className:'rounded-md border border-white/10 bg-[#111] p-5'},
+                    React.createElement('div',{className:'mb-5 flex items-center justify-between'},React.createElement('div',{className:'flex items-center gap-2'},React.createElement(Disc3,{size:19,className:'text-[#ff3b30]'}),React.createElement('span',{className:'font-bold'},'Rapvault')),
+                      React.createElement('span',{className:'rounded-full border border-[#ff3b30]/40 px-2 py-1 text-[10px] font-bold text-[#ff3b30]'},'LIVE')),
+                    React.createElement('div',{className:'grid grid-cols-2 divide-x divide-white/10'},
+                      React.createElement('div',null,React.createElement('div',{className:'text-2xl font-extrabold'},'48.2k'),React.createElement('div',{className:'text-[10px] uppercase text-[#77746e]'},'Members')),
+                      React.createElement('div',{className:'pl-5'},React.createElement('div',{className:'text-2xl font-extrabold'},'1,204'),React.createElement('div',{className:'text-[10px] uppercase text-[#77746e]'},'Online'))
+                    )
+                  )
+                ),
+                React.createElement('div',null,
+                  React.createElement('h3',{className:'mb-4 text-xs font-bold uppercase tracking-[0.16em] text-[#77746e]' },'Popular channels'),
+                  ['/ General Discussion','/ New Releases','/ Production','/ Culture','/ Vinyl & Collecting'].map((channel,i)=>React.createElement('a',{key:channel,href:'#',className:'flex h-12 items-center border-b border-white/10 text-sm font-semibold text-[#aaa79f] hover:text-white'},React.createElement('span',{className:'mr-3 text-xs text-[#4c4a46]'},String(i+1).padStart(2,'0')),channel))
+                )
+              )
+            )
+          )
+        );
+      }
+
+      createRoot(document.getElementById('app')).render(React.createElement(App));
+    </script>
+  </body>
+</html>
