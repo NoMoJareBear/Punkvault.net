@@ -1,135 +1,151 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Punkvault — Hip-Hop Forum</title>
-    <meta name="description" content="Punkvault is a community for hip-hop discussions, releases, mixtapes, production and culture." />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-[#080808] text-[#f4f1ea] antialiased" style="font-family:Archivo, sans-serif">
-    <div id="app"></div>
-    <script type="module">
-      import React from 'https://esm.sh/react@19';
-      import { createRoot } from 'https://esm.sh/react-dom@19/client';
-      import { Search, Plus, Menu, MessageSquare, Flame, Clock3, ChevronRight, ArrowUp, Bookmark, CircleUserRound, Disc3, Headphones, X } from 'https://esm.sh/lucide-react@0.468.0?external=react';
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUNKVAULT — 90s Punk Rock Forum</title>
+  <meta name="description" content="PUNKVAULT is the ultimate community for 90s punk rock — Green Day, Offspring, Rancid, NOFX, Bad Religion and more.">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #1a1a1a; color: #ddd; font-size: 13px; }
+    a { color: #c00; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .banner { background: #000; text-align: center; padding: 20px 10px; border-bottom: 4px solid #8b0000; }
+    .banner h1 { margin: 0; font-size: 72px; font-weight: 900; letter-spacing: -2px; color: #fff; text-shadow: 3px 3px 0 #000, -1px -1px 0 #c00, 1px 1px 0 #00f, 0 0 20px #c00; font-family: Impact, 'Arial Black', sans-serif; text-transform: uppercase; }
+    .banner .tagline { color: #fff; font-weight: bold; font-size: 14px; margin-top: 8px; letter-spacing: 2px; text-shadow: 1px 1px 2px #000; }
+    .nav { background: #8b0000; padding: 6px 10px; display: flex; gap: 15px; flex-wrap: wrap; }
+    .nav a { color: #fff; font-weight: bold; font-size: 12px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 10px; }
+    .login-box { background: #2a2a2a; border: 1px solid #444; padding: 10px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .welcome { background: #8b0000; color: #fff; padding: 8px 12px; font-weight: bold; margin: 10px 0 0; }
+    .section-header { background: #8b0000; color: #fff; padding: 6px 10px; font-weight: bold; margin-top: 15px; }
+    table { width: 100%; border-collapse: collapse; background: #222; margin-bottom: 10px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #333; vertical-align: top; }
+    th { background: #333; color: #fff; text-align: left; font-size: 11px; }
+    .forum-name { font-weight: bold; color: #fff; }
+    .sub { font-size: 11px; color: #aaa; margin-top: 2px; }
+    .stats { background: #2a2a2a; padding: 10px; margin-top: 20px; font-size: 12px; }
+    .red { color: #c00; }
+    @media (max-width: 600px) { .banner h1 { font-size: 42px; } table { font-size: 12px; } }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <h1>PUNKVAULT</h1>
+    <div class="tagline">EAST COAST • WEST COAST • EVERYWHERE — WE BE THE SICKEST IN THIS GAME</div>
+  </div>
+  <div class="nav">
+    <a href="#">Register</a>
+    <a href="#">FAQ</a>
+    <a href="#">Members List</a>
+    <a href="#">Calendar</a>
+    <a href="#">Mark Forums</a>
+  </div>
 
-      const topics = [
-        { title: 'Top 10 albums of the 2024 season', category: 'General Discussion', author: 'KanyeDaily', avatar: 'KD', time: '12 min ago', replies: 248, views: '3.8k', hot: true },
-        { title: 'Future — Mixtape Pluto first reactions', category: 'New Releases', author: 'metroboom', avatar: 'MB', time: '28 min ago', replies: 96, views: '1.2k', hot: true },
-        { title: 'What changed hip-hop in the last 5 years?', category: 'Culture', author: 'yungtalent', avatar: 'YT', time: '42 min ago', replies: 71, views: '927', hot: false },
-        { title: 'Underground producers making insane 808s right now', category: 'Production', author: '80eight808', avatar: '80', time: '1 hr ago', replies: 54, views: '684', hot: false },
-        { title: 'Sell or keep: physical vinyl collection', category: 'Music', author: 'waxbrother', avatar: 'WB', time: '2 hrs ago', replies: 33, views: '411', hot: false },
-        { title: 'Which verse has aged the best in 2025?', category: 'General Discussion', author: 'barsonly', avatar: 'BO', time: '3 hrs ago', replies: 119, views: '2.1k', hot: true }
-      ];
+  <div class="container">
+    <div class="login-box">
+      <div><strong>PUNKVAULT</strong></div>
+      <div>
+        User Name: <input type="text" size="12"> &nbsp;
+        Password: <input type="password" size="12"> &nbsp;
+        <button>Log in</button>
+      </div>
+    </div>
 
-      const news = [
-        { title: 'The albums currently shaping the underground', tag: 'FEATURE', meta: '8 min read', image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=85' },
-        { title: 'Inside the return of the mixtape era', tag: 'ESSAY', meta: '12 min read', image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85' },
-        { title: 'Five producers redefining 808s', tag: 'PRODUCTION', meta: '5 min read', image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=85' }
-      ];
+    <div class="welcome">Welcome to the PUNKVAULT.</div>
+    <div style="background:#2a2a2a; padding:12px; border:1px solid #444;">
+      If this is your first visit, be sure to check out the <a href="#">FAQ</a> by clicking the link above. You may have to <a href="#">register</a> before you can post. To start viewing messages, select the forum that you want to visit from the selection below.
+    </div>
 
-      function Logo({ compact=false }) {
-        return React.createElement('a', {href:'#', className:'flex items-center gap-2.5 no-underline'},
-          React.createElement('div', {className:'relative h-8 w-8 rotate-45 border-2 border-[#ff3b30]'},
-            React.createElement('div', {className:'absolute inset-[5px] border border-[#f4f1ea]'})),
-          !compact && React.createElement('span', {className:'text-xl font-extrabold tracking-[-0.06em]'}, 'PUNKVAULT')
-        );
-      }
+    <div class="section-header">Welcome Center</div>
+    <table>
+      <tr><th>Forum</th><th>Last Post</th><th>Threads</th><th>Posts</th></tr>
+      <tr>
+        <td><div class="forum-name">Introductions</div><div class="sub">All new members please introduce yourselves here.</div></td>
+        <td>New to the scene<br>by basuty<br>Today 12:17 AM</td>
+        <td>293</td><td>1,117</td>
+      </tr>
+      <tr>
+        <td><div class="forum-name">Site Rules, Announcements, Suggestions and Help</div></td>
+        <td>Double OG & Uploader Audition...<br>by Dr. Funk Ball<br>Today 04:21 PM</td>
+        <td>85</td><td>831</td>
+      </tr>
+    </table>
 
-      function App() {
-        const [active, setActive] = React.useState('Hot');
-        const [mobile, setMobile] = React.useState(false);
-        const [joined, setJoined] = React.useState(false);
+    <div class="section-header">Punk Discussion Area</div>
+    <table>
+      <tr><th>Forum</th><th>Last Post</th><th>Threads</th><th>Posts</th></tr>
+      <tr>
+        <td><div class="forum-name">Punk News</div></td>
+        <td>Green Day - Basket Case reactions<br>by caucasoid<br>Today 03:35 PM</td>
+        <td>87</td><td>519</td>
+      </tr>
+      <tr>
+        <td><div class="forum-name">Interviews</div></td>
+        <td>Dope-E of...<br>by basuty<br>Today 12:32 AM</td>
+        <td>48</td><td>96</td>
+      </tr>
+      <tr>
+        <td><div class="forum-name">Music Videos</div></td>
+        <td>The Offspring - Come Out and Play<br>by LukasZ187<br>Today 02:07 PM</td>
+        <td>514</td><td>762</td>
+      </tr>
+      <tr>
+        <td><div class="forum-name">Lyrics</div></td>
+        <td>Celly cel "heat 4 yo..."<br>by basuty<br>Today 12:48 AM</td>
+        <td>37</td><td>66</td>
+      </tr>
+    </table>
 
-        return React.createElement('div', {className:'min-h-screen'},
-          React.createElement('header', {className:'sticky top-0 z-50 border-b border-white/10 bg-[#080808]/95 backdrop-blur'},
-            React.createElement('div', {className:'mx-auto flex h-[72px] max-w-[1380px] items-center px-5 lg:px-8'},
-              React.createElement(Logo, null),
-              React.createElement('nav', {className:'ml-12 hidden items-center gap-8 text-sm font-semibold text-[#a9a69f] lg:flex'},
-                ['Forums','News','Charts','Community'].map(item => React.createElement('a',{key:item,href:'#',className:`hover:text-white ${item==='Forums'?'text-white':''}`},item))
-              ),
-              React.createElement('div', {className:'ml-auto flex items-center gap-2'},
-                React.createElement('button',{className:'hidden h-10 w-64 items-center gap-2 rounded-md border border-white/10 bg-white/[0.04] px-3 text-sm text-[#77746e] md:flex'}, React.createElement(Search,{size:16}), 'Search Punkvault'),
-                React.createElement('button',{className:'hidden h-10 items-center gap-2 rounded-md border border-white/10 px-3 text-sm font-bold sm:flex', onClick:()=>setJoined(!joined)}, React.createElement(Plus,{size:16}), joined?'Joined':'Join'),
-                React.createElement('button',{className:'grid h-10 w-10 place-items-center rounded-md border border-white/10 lg:hidden',onClick:()=>setMobile(!mobile)},mobile?React.createElement(X,{size:20}):React.createElement(Menu,{size:20}))
-              )
-            ),
-            mobile && React.createElement('div',{className:'border-t border-white/10 px-5 py-4 lg:hidden'}, ['Forums','News','Charts','Community'].map(item=>React.createElement('a',{key:item,href:'#',className:'block py-3 text-sm font-semibold'},item)))
-          ),
+    <div class="section-header">Music Download Area — 90s Punk</div>
+    <table>
+      <tr><th>Forum</th><th>Last Post</th><th>Threads</th><th>Posts</th></tr>
+      <tr>
+        <td><div class="forum-name">Green Day</div><div class="sub">Dookie, Insomniac, Nimrod — Basket Case, Longview, When I Come Around</div></td>
+        <td>Welcome to Paradise<br>by boys52<br>Today 03:23 PM</td>
+        <td>5,284</td><td>14,314</td>
+      </tr>
+      <tr>
+        <td><div class="forum-name">The Offspring</div><div class="sub">Smash, Americana — Come Out and Play, Self Esteem, The Kids Aren't Alright</div></td>
+        <td>Pretty Fly (for a White Guy)<br>by MNL<br>Today 11:04 AM</td>
+        <td>899</td><td>1,694</td>
+      </tr>
+      <tr>
+        <td><div class="forum-name">Rancid</div><div class="sub">...And Out Come the Wolves — Ruby Soho, Time Bomb, Roots Radicals</div></td>
+        <td>Bloodclot<br>by Mr. Lunasicc<br>Today 05:39 PM</td>
+        <td>2,901</td><td>8,924</td>
+      </tr>
+      <tr>
+        <td><div class="forum-name">NOFX</div><div class="sub">Punk in Drublic, White Trash Two Heebs and a Bean — Linoleum, Leave It Alone</div></td>
+        <td>The Decline<br>by Westwoodkilla<br>Today 05:09 PM</td>
+        <td>6,162</td><td>15,621</td>
+      </tr>
+      <tr>
+        <td><div class="forum-name">Blink-182</div><div class="sub">Dude Ranch, Enema of the State — Dammit, What's My Age Again?, All the Small Things</div></td>
+        <td>Josie<br>by Lovethatishfromthe D<br>Today 04:38 AM</td>
+        <td>810</td><td>1,271</td>
+      </tr>
+      <tr>
+        <td><div class="forum-name">Bad Religion</div><div class="sub">Stranger Than Fiction, The Gray Race — Infected, 21st Century Digital Boy</div></td>
+        <td>Sorrow<br>by Dr. Funk Ball<br>Today 04:55 PM</td>
+        <td>662</td><td>1,386</td>
+      </tr>
+      <tr>
+        <td><div class="forum-name">Pennywise / Lagwagon / Face to Face</div><div class="sub">Skate punk and melodic hardcore from the 90s</div></td>
+        <td>Bro Hymn<br>by cremo<br>Today 07:54 AM</td>
+        <td>277</td><td>553</td>
+      </tr>
+    </table>
 
-          React.createElement('main', {className:'mx-auto max-w-[1380px] px-5 pb-16 lg:px-8'},
-            React.createElement('section',{className:'grid gap-8 border-b border-white/10 py-8 md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_320px]' , style:{gridTemplateRows:'auto'}},
-              React.createElement('div',null,
-                React.createElement('div',{className:'mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#ff3b30]' },React.createElement(Flame,{size:14}), 'Today on Punkvault'),
-                React.createElement('h1',{className:'max-w-[850px] text-4xl font-extrabold leading-[0.98] tracking-[-0.055em] sm:text-5xl lg:text-[64px]' },'The internet’s loudest hip-hop forum.')
-              ),
-              React.createElement('div',{className:'flex flex-col justify-end border-l-0 border-white/10 md:border-l md:pl-7'},
-                React.createElement('p',{className:'mb-5 max-w-md text-sm leading-6 text-[#aaa79f]' },'Deep discussion, new releases, real opinions. Built for fans who care about the culture.'),
-                React.createElement('button',{className:'flex h-11 w-fit items-center gap-2 rounded-md bg-[#ff3b30] px-5 text-sm font-extrabold text-white transition hover:bg-[#e42f26]',onClick:()=>setJoined(true)},React.createElement(Plus,{size:17}), 'Join the conversation')
-              )
-            ),
-
-            React.createElement('section',{className:'py-10'},
-              React.createElement('div',{className:'mb-5 flex items-end justify-between'},
-                React.createElement('h2',{className:'text-2xl font-extrabold tracking-[-0.04em]'},'Latest drops'),
-                React.createElement('a',{href:'#',className:'flex items-center gap-1 text-xs font-bold text-[#aaa79f] hover:text-white'},'View all',React.createElement(ChevronRight,{size:14}))
-              ),
-              React.createElement('div',{className:'grid gap-4 md:grid-cols-3'},news.map((item,i)=>React.createElement('article',{key:item.title,className:'group cursor-pointer'},
-                React.createElement('div',{className:'relative mb-4 aspect-[16/10] overflow-hidden rounded-sm bg-[#161616]' },
-                  React.createElement('img',{src:item.image,alt:'',className:'h-full w-full object-cover grayscale transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0'}),
-                  React.createElement('div',{className:'absolute inset-0 bg-gradient-to-t from-black/50 to-transparent'}),
-                  i===0 && React.createElement('div',{className:'absolute bottom-3 left-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#ff3b30]' },React.createElement(Headphones,{size:16}))
-                ),
-                React.createElement('div',{className:'mb-2 flex items-center gap-2 text-[10px] font-bold tracking-[0.12em] text-[#ff3b30]' },item.tag,React.createElement('span',{className:'h-1 w-1 rounded-full bg-[#77746e]'}),React.createElement('span',{className:'text-[#77746e]',style:{letterSpacing:0}},item.meta)),
-                React.createElement('h3',{className:'max-w-md text-xl font-bold leading-tight tracking-[-0.03em] transition group-hover:text-[#ff3b30]' },item.title)
-              )))
-            ),
-
-            React.createElement('section',{className:'grid gap-8 border-t border-white/10 pt-9 lg:grid-cols-[minmax(0,1fr)_320px]' },
-              React.createElement('div',null,
-                React.createElement('div',{className:'mb-4 flex items-center justify-between'},
-                  React.createElement('h2',{className:'text-2xl font-extrabold tracking-[-0.04em]'},'Forum'),
-                  React.createElement('div',{className:'flex rounded-md border border-white/10 p-1'},['Hot','New','Top'].map(tab=>React.createElement('button',{key:tab,onClick:()=>setActive(tab),className:`flex h-8 items-center gap-1.5 rounded px-3 text-xs font-bold ${active===tab?'bg-[#f4f1ea] text-[#080808]':'text-[#aaa79f]'}`},tab==='Hot'?React.createElement(Flame,{size:13}):tab==='New'?React.createElement(Clock3,{size:13}):React.createElement(ArrowUp,{size:13}),tab)))
-                ),
-                React.createElement('div',{className:'border-t border-white/10'},topics.map((topic,i)=>React.createElement('article',{key:topic.title,className:'group grid grid-cols-[44px_1fr_auto] gap-3 border-b border-white/10 py-4 sm:grid-cols-[44px_1fr_90px_90px] sm:gap-4'},
-                  React.createElement('div',{className:'grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-[#161616] text-xs font-bold text-[#aaa79f]'},topic.avatar),
-                  React.createElement('div',{className:'min-w-0'},
-                    React.createElement('div',{className:'mb-1 flex items-center gap-2'},topic.hot&&React.createElement(Flame,{size:12,className:'text-[#ff3b30]'}),React.createElement('span',{className:'text-[10px] font-bold uppercase tracking-[0.12em] text-[#77746e]'},topic.category)),
-                    React.createElement('h3',{className:'truncate text-[15px] font-bold tracking-[-0.01em] sm:text-base group-hover:text-[#ff3b30]'},topic.title),
-                    React.createElement('p',{className:'mt-1 text-xs text-[#77746e]' },topic.author,' · ',topic.time)
-                  ),
-                  React.createElement('div',{className:'hidden flex-col items-end justify-center sm:flex'},React.createElement('span',{className:'text-sm font-bold'},topic.replies),React.createElement('span',{className:'text-[10px] uppercase text-[#77746e]'},'Replies')),
-                  React.createElement('div',{className:'hidden flex-col items-end justify-center sm:flex'},React.createElement('span',{className:'text-sm font-bold'},topic.views),React.createElement('span',{className:'text-[10px] uppercase text-[#77746e]'},'Views'))
-                )))
-              ),
-
-              React.createElement('aside',{className:'hidden lg:block'},
-                React.createElement('div',{className:'mb-8'},
-                  React.createElement('h3',{className:'mb-4 text-xs font-bold uppercase tracking-[0.16em] text-[#77746e]' },'Community'),
-                  React.createElement('div',{className:'rounded-md border border-white/10 bg-[#111] p-5'},
-                    React.createElement('div',{className:'mb-5 flex items-center justify-between'},React.createElement('div',{className:'flex items-center gap-2'},React.createElement(Disc3,{size:19,className:'text-[#ff3b30]'}),React.createElement('span',{className:'font-bold'},'Punkvault')),
-                      React.createElement('span',{className:'rounded-full border border-[#ff3b30]/40 px-2 py-1 text-[10px] font-bold text-[#ff3b30]'},'LIVE')),
-                    React.createElement('div',{className:'grid grid-cols-2 divide-x divide-white/10'},
-                      React.createElement('div',null,React.createElement('div',{className:'text-2xl font-extrabold'},'48.2k'),React.createElement('div',{className:'text-[10px] uppercase text-[#77746e]'},'Members')),
-                      React.createElement('div',{className:'pl-5'},React.createElement('div',{className:'text-2xl font-extrabold'},'1,204'),React.createElement('div',{className:'text-[10px] uppercase text-[#77746e]'},'Online'))
-                    )
-                  )
-                ),
-                React.createElement('div',null,
-                  React.createElement('h3',{className:'mb-4 text-xs font-bold uppercase tracking-[0.16em] text-[#77746e]' },'Popular channels'),
-                  ['/ General Discussion','/ New Releases','/ Production','/ Culture','/ Vinyl & Collecting'].map((channel,i)=>React.createElement('a',{key:channel,href:'#',className:'flex h-12 items-center border-b border-white/10 text-sm font-semibold text-[#aaa79f] hover:text-white'},React.createElement('span',{className:'mr-3 text-xs text-[#4c4a46]'},String(i+1).padStart(2,'0')),channel))
-                )
-              )
-            )
-          )
-        );
-      }
-
-      createRoot(document.getElementById('app')).render(React.createElement(App));
-    </script>
-  </body>
+    <div class="stats">
+      <strong>PUNKVAULT Statistics</strong><br>
+      Threads: 24,490 &nbsp; Posts: 68,977 &nbsp; Members: 12,554<br>
+      Welcome to our newest member, <span class="red">Jererfggf140</span><br>
+      Today's Top Poster(s): <span class="red">caucasoid (13)</span><br><br>
+      Currently Active Users: 163 (46 members and 117 guests)<br>
+      Powered by vBulletin® Version 3.8.4<br>
+      Copyright ©2000 - 2026, PUNKVAULT
+    </div>
+  </div>
+</body>
 </html>
