@@ -9,10 +9,8 @@
     body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #111; color: #ccc; font-size: 13px; }
     a { color: #c44; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .banner { background: #000; text-align: center; padding: 30px 10px 20px; }
-    .ransom { font-size: 64px; font-weight: 900; letter-spacing: 2px; line-height: 1; }
-    .ransom span { display: inline-block; padding: 2px 4px; margin: 0 1px; border: 1px solid #333; background: #222; color: #eee; transform: rotate(var(--r, 0deg)); }
-    .ransom .r { background: #8b0000; color: #fff; }
+    .banner { background: #000; text-align: center; padding: 20px 10px 10px; }
+    .banner img { max-width: 100%; height: auto; max-height: 180px; }
     .nav { background: #8b0000; padding: 6px 12px; }
     .nav a { color: #fff; font-weight: bold; font-size: 12px; margin-right: 14px; }
     .container { max-width: 1050px; margin: 0 auto; padding: 10px; }
@@ -26,22 +24,11 @@
     .name { font-weight: bold; color: #eee; }
     .sub { font-size: 11px; color: #888; margin-top: 2px; }
     .stats { background: #1a1a1a; padding: 12px; margin-top: 16px; font-size: 12px; border: 1px solid #333; }
-    @media (max-width: 600px) { .ransom { font-size: 36px; } }
   </style>
 </head>
 <body>
   <div class="banner">
-    <div class="ransom">
-      <span style="--r:-2deg">P</span>
-      <span style="--r:1deg">U</span>
-      <span class="r" style="--r:-1deg">N</span>
-      <span style="--r:2deg">K</span>
-      <span style="--r:-2deg">V</span>
-      <span class="r" style="--r:1deg">A</span>
-      <span style="--r:-1deg">U</span>
-      <span style="--r:2deg">L</span>
-      <span class="r" style="--r:-2deg">T</span>
-    </div>
+    <img src="banner.jpg" alt="PUNKVAULT">
   </div>
 
   <div class="nav">
